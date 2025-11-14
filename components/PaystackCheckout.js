@@ -1,0 +1,2 @@
+import { usePaystackPayment } from 'react-paystack';
+export default function PaystackCheckout({amount,email}){const init=usePaystackPayment({email,amount:amount*100,publicKey:process.env.NEXT_PUBLIC_PAYSTACK_KEY});return <button onClick={()=>init(()=>{},()=>{})}>Pay Now</button>}

@@ -1,0 +1,3 @@
+import { createContext, useState, useContext } from 'react';
+const C = createContext();
+export function CartProvider({children}){const [items,set]=useState([]);const add=(p,q=1)=>set(r=>{const f=r.find(i=>i.id===p.id);return f?r.map(i=>i.id===p.id?{...i,qty:i.qty+q}:i):[...r,{...p,qty:q}]});const remove=id=>set(r=>r.filter(i=>i.id!==id));const total=items.reduce((s,i)=>s+i.price*i.qty,0);return <C.Provider value={{items,add,remove,total}}>{children}</C.Provider>}export const useCart=()=>useContext(C);
